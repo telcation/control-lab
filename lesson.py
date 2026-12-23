@@ -1,4 +1,4 @@
-"""先に node server.js を起動してください。Python 3 の標準ライブラリのみ使用。"""
+"""先に server.py を実行してください。Python 3 の標準ライブラリのみ使用。"""
 import time
 from lab_client import request_lab, run_lesson
 

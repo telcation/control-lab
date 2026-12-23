@@ -13,7 +13,7 @@ ZIPを展開して index.html から「ロボットアーム実験室」を選�
 
 ## Python演習
 
-Node.js 22以上とPython 3.10以上を想定しています。展開先で `node server.js` を起動し、http://127.0.0.1:8765/robot.html を開きます。別のターミナルで同じフォルダから `python robot.py` を実行します。自動再生は停止したままにしてください。サンプルは現在のロボットを初期化し、手動トルクをPythonで計算して500ステップ進めます。controller 関数を変更して実験できます。
+Python 3.10以上を想定しています。PyCharmで server.py を実行し、http://127.0.0.1:8765/robot.html を開きます。サーバーを動かしたまま robot.py を実行します。自動再生は停止したままにしてください。サンプルは現在のロボットを初期化し、手動トルクをPythonで計算して500ステップ進めます。controller 関数を変更して実験できます。
 
 ```python
 from robot import api

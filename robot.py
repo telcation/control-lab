@@ -1,4 +1,4 @@
-"""node server.js を起動し、python robot.py で実行します。"""
+"""先に server.py を実行してから、このファイルを実行します。"""
 import math
 import time
 from lab_client import request_lab, run_lesson

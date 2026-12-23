@@ -31,13 +31,6 @@
 <div class="links">
 <section><small>GUIDE</small><h2>授業ガイド（第1〜6回）</h2><p>各回の手順と、記録・考察する内容をまとめています。</p><a class="open" href="guide.html">授業ガイドを開く</a></section>
 <section><small>PYTHON</small><h2>Python演習版</h2>
-<div id="web"><p>自分で書いたPythonから実験室を動かせます。PCにPython 3.10以上とNode.js 22以上が必要です。ZIPをすべて展開し、README.md の手順で始めます。</p><a class="open" href="https://github.com/telcation/control-lab/archive/refs/heads/main.zip">ZIPをダウンロード</a></div>
-<div id="local" hidden><p>展開したフォルダで node server.js を実行し、http://127.0.0.1:8765/ を開いてください。詳しい手順は README.md にあります。</p></div></section>
+<p>PyCharmで教材をクローンし、自分で書いたPythonから実験室を動かします。PCにPython 3.10以上とGitが必要です。</p><a class="open" href="python.html">Python演習の始め方を開く</a></section>
 </div>
-<script>
-// ダウンロードした版では、ZIPの案内の代わりに起動方法を表示する。
-if(location.protocol==="file:"||location.port==="8765"){
-  document.getElementById("web").hidden=true;
-  document.getElementById("local").hidden=false;
-}
-</script></body></html>
+</body></html>

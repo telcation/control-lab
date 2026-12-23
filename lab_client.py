@@ -24,7 +24,7 @@ def request_lab(base, action, values):
             message = "ポート8765で制御体験ラボが起動しているか確認してください。"
         raise LabError(f"{message}（HTTP {exc.code}）") from None
     except (URLError, OSError):
-        raise LabError("サーバーに接続できません。教材フォルダで node server.js を起動し、別のターミナルで再実行してください。") from None
+        raise LabError("サーバーに接続できません。先に server.py を実行し、動かしたままでもう一度実行してください。") from None
     except ValueError:
         raise LabError("制御体験ラボの応答を読み取れません。サーバーの起動先を確認してください。") from None
 

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python演習の始め方｜制御体験ラボ</title><link rel="icon" href="class_logo.png"><link rel="stylesheet" href="lab.css">
+<body class="guide">
+<img class="logo" src="class_logo.png" alt="クラスロゴ" width="120">
+<p><a href="index.html">← 一覧</a></p>
+<h1>Python演習の始め方</h1>
+<p>PyCharmで教材をクローンし、自分で書いたPythonから実験室を動かします。1〜3は最初の1回だけ行います。</p>
+
+<section><h2>1. 教材をクローンする</h2>
+<ol>
+<li>PyCharmの最初の画面で「リポジトリのクローン」（または「VCSから取得」）を選びます。プロジェクトを開いているときは、メニューの「Git」または「VCS」から「クローン」を選びます。</li>
+<li>URLに次を貼り付けます。
+<p class="copy"><code id="url">https://github.com/telcation/control-lab.git</code> <button id="copy" type="button">コピー</button></p></li>
+<li>保存先のフォルダを確認して「クローン」を押します。</li>
+<li>「プロジェクトを信頼しますか」と聞かれたら、信頼する方を選びます。</li>
+</ol>
+<p>GitHubへのログインは不要です。</p></section>
+
+<section><h2>2. 仮想環境（venv）を作る</h2>
+<p>クローンした直後に仮想環境の作成画面が出た場合は、2から始めます。</p>
+<ol>
+<li>画面右下の「インタープリターなし」を押し、「新しいインタープリターの追加」→「ローカルインタープリターの追加」を選びます。</li>
+<li>種類が「Virtualenv」（venv）、新しく作る設定になっていることを確認します。</li>
+<li>ベースのPythonに3.15を選びます。場所は、教材フォルダの中の <code>.venv</code> のままにします。</li>
+<li>「OK」を押し、画面右下に「Python 3.15」と表示されるまで待ちます。</li>
+</ol>
+<p>追加パッケージのインストールは不要です。</p></section>
+
+<section><h2>3. 自分用のファイルを作る</h2>
+<ol>
+<li>左の一覧で <code>lesson.py</code> を選び、<kbd>Ctrl</kbd>＋<kbd>C</kbd>、<kbd>Ctrl</kbd>＋<kbd>V</kbd> の順に押します。</li>
+<li>新しい名前を <code>my_lesson.py</code> にします。</li>
+</ol>
+<p class="think">元のファイルは書き換えず、<code>my_</code> で始まるファイルを編集します。こうすると、後で教材が更新されても自分のコードとぶつかりません。</p></section>
+
+<section><h2>4. サーバーを起動する</h2>
+<ol>
+<li>左の一覧で <code>server.py</code> を右クリックし、「実行」を選びます。</li>
+<li>画面の下に「制御体験ラボを起動しました」と表示されたら成功です。<strong>停止せず、動かしたままにします。</strong></li>
+<li>ブラウザで <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">http://127.0.0.1:8765/</a> を開き、「空調実験室」を選びます。画面上部に「API 接続中」と出ることを確認します。</li>
+</ol>
+<p>インターネット上のWeb版（telcation.github.io）は、Pythonからは動かせません。必ず上のアドレスを開いてください。</p></section>
+
+<section><h2>5. Pythonを実行する</h2>
+<ol>
+<li>サーバーを動かしたまま、<code>my_lesson.py</code> を右クリックし、「実行」を選びます。</li>
+<li>ブラウザの部屋が動き、PyCharmに室温と出力が表示されます。ブラウザの「再開」は押さずに観察します。</li>
+<li><code>controller</code> 関数の <code>return</code> の行を次のように書き換え、もう一度実行します。
+<p class="copy"><code>return 100 if temp &lt; target else 0</code></p></li>
+</ol>
+<p class="think">書き換える前と後で、室温と出力の動きはどう変わりましたか。</p>
+<p>アームは <code>robot.py</code>、ハノイの塔は <code>hanoi.py</code> を同じようにコピーして使います。</p></section>
+
+<section><h2>6. 終わるとき</h2>
+<p>画面の下で <code>server</code> のタブを選び、停止ボタン（赤い四角）を押してサーバーを止めます。次回はPyCharmでこのプロジェクトを開き、4から始めます。</p></section>
+
+<section><h2>教材が更新されたら</h2>
+<p>講師から案内があったら、メニューの「Git」→「プル」（または「プロジェクトの更新」）を選びます。サーバーが動いている場合は、止めてから起動し直します。</p></section>
+
+<section><h2>困ったとき</h2>
+<div class="scroll"><table><thead><tr><th>表示や症状</th><th>対処</th></tr></thead><tbody>
+<tr><td>Gitが見つからない</td><td>Gitのインストールが必要です。講師に知らせてください。</td></tr>
+<tr><td>「実行」が出ない、インタープリターがないと出る</td><td>2の仮想環境ができているか、画面右下の表示を確認します。</td></tr>
+<tr><td>サーバーに接続できません</td><td>4の <code>server.py</code> が動いているか確認します。</td></tr>
+<tr><td>ポート8765は使用中です</td><td>すでに起動しています。そのままブラウザを開きます。</td></tr>
+<tr><td>自動運転中はステップ実行できません</td><td>ブラウザで「一時停止」を押してから、もう一度実行します。</td></tr>
+<tr><td>プルで「上書きされる」と出る</td><td>元のファイルを書き換えています。変更を <code>my_</code> で始まるファイルに写してから、講師に知らせてください。</td></tr>
+</tbody></table></div></section>
+
+<section><h2>詳しい資料</h2>
+<ul>
+<li><a href="https://github.com/telcation/control-lab/blob/main/API.md" target="_blank" rel="noopener">空調の操作とAPI</a></li>
+<li><a href="https://github.com/telcation/control-lab/blob/main/ROBOT.md" target="_blank" rel="noopener">ロボットアームの操作とAPI</a></li>
+<li><a href="https://github.com/telcation/control-lab/blob/main/HANOI.md" target="_blank" rel="noopener">ハノイの塔と再帰の演習</a></li>
+</ul>
+<p>クローンできない場合は、<a href="https://github.com/telcation/control-lab/archive/refs/heads/main.zip">ZIPをダウンロード</a>してすべて展開し、PyCharmの「開く」でそのフォルダを選んでも始められます。その場合は「プル」での更新はできません。</p></section>
+<script>
+document.getElementById("copy").onclick=async e=>{
+  const url=document.getElementById("url");
+  try{
+    await navigator.clipboard.writeText(url.textContent);
+    e.target.textContent="コピーしました";
+  }catch{
+    getSelection().selectAllChildren(url);
+    e.target.textContent="Ctrl＋Cでコピー";
+  }
+  setTimeout(()=>e.target.textContent="コピー",2500);
+};
+</script></body></html>
