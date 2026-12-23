@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空調実験室 | リビングルーム</title>
+<link rel="stylesheet" href="room.css">
+<header><a href="index.html">一覧</a><strong>⌂　空調実験室</strong><small id="connection"></small><button id="advance">1ステップ</button><span id="clock"></span><button id="pause"></button><button id="reset">↺ 初期化</button></header>
+<p class="webNote" id="webNote">ページの再読み込みや移動をすると、実験は最初に戻ります。画面を表示したまま観察してください。<a href="guide.html" target="_blank" rel="noopener">授業ガイドを別のタブで開く</a></p>
+<main>
+<section>
+<div class="scene">
+<svg viewBox="0 0 800 440" aria-label="リビングの様子">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff4dd"/><stop offset="1" stop-color="#e2c6a6"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#85cce3"/><stop offset="1" stop-color="#eaf6e9"/></linearGradient>
+<linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#75a8a3"/><stop offset="1" stop-color="#386764"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dy="5" dx="2" stdDeviation="4" flood-opacity=".16"/></filter>
+</defs>
+<path fill="url(#wall)" d="M0 0H800V345H0Z"/>
+<path stroke="#fff9ed" stroke-width="13" d="M0 338H800"/>
+<path fill="#c89166" d="M0 345H800V440H0Z"/>
+<path stroke="#ae7750" fill="none" d="M0 368H800M0 399H800M100 345L0 440M260 345L210 440M400 345V440M540 345L590 440M700 345L800 440"/>
+<path fill="#fff4bf" opacity=".43" d="M40 345H310L560 440H200Z"/>
+<g filter="url(#shadow)">
+<rect x="48" y="59" width="240" height="207" fill="url(#sky)" stroke="white" stroke-width="10"/>
+<circle cx="221" cy="107" r="26" fill="#fff3b9"/>
+<path fill="#86b3a6" d="M53 185Q110 120 185 177Q240 134 283 149V261H53"/>
+<path fill="#538d7d" d="M53 220Q120 170 210 210Q260 180 283 200V261H53"/>
+<path fill="#fff4d8" d="M92 196H162V245H92Z"/><path fill="#c77b51" d="M78 198L127 159L177 198Z"/>
+<path fill="#335b50" d="M212 246L247 155L280 246H261L274 261H210L225 246"/>
+<g id="pane"><rect x="52" y="64" width="115" height="197" fill="#fff" opacity=".28"/><path stroke="white" stroke-width="8" d="M167 60V264M50 143H167"/></g>
+<path stroke="white" stroke-width="8" d="M169 143H285M30 269H305"/>
+<path stroke="#916345" stroke-width="6" d="M20 43H318"/>
+<path fill="#f4e2bb" d="M28 43H87Q90 124 60 184L81 302H14L33 184ZM257 43H307L300 184L321 302H258L280 184Q250 100 257 43"/>
+<path fill="none" stroke="#d8b689" stroke-width="5" d="M51 44L45 184L39 298M281 44L290 184L299 298"/>
+<rect x="365" y="47" width="206" height="65" rx="12" fill="#fffeff"/>
+<rect x="377" y="94" width="181" height="10" rx="5" fill="#435055"/>
+<text x="526" y="82" id="display" fill="#398777" font-size="18"/>
+<path stroke="#94664b" stroke-width="8" fill="#fff9eb" d="M644 86H740V203H644Z"/>
+<circle cx="706" cy="121" r="17" fill="#e98550"/><path fill="#537d75" d="M656 190L685 135L706 168L727 147V190Z"/>
+</g>
+<g id="wind" fill="none" stroke-width="6" stroke-linecap="round"><path d="M405 121Q402 165 372 181M468 121V190M531 121Q534 165 564 181"/></g>
+<ellipse cx="431" cy="391" rx="305" ry="47" fill="#f5dfb5"/>
+<ellipse cx="431" cy="391" rx="280" ry="37" fill="none" stroke="#dcb989" stroke-width="3"/>
+<g filter="url(#shadow)">
+<path stroke="#674331" stroke-width="14" d="M286 340V371M620 340V371"/>
+<rect x="248" y="222" width="406" height="131" rx="26" fill="url(#cloth)"/>
+<path stroke="#487572" stroke-width="3" d="M451 224V302"/>
+<rect x="256" y="297" width="384" height="32" rx="15" fill="#87b6aa"/>
+<rect x="227" y="271" width="53" height="84" rx="16" fill="#558984"/>
+<rect x="626" y="271" width="53" height="84" rx="16" fill="#558984"/>
+<rect x="300" y="242" width="65" height="57" rx="10" transform="rotate(-13 332 270)" fill="#efac4b"/>
+<rect x="546" y="243" width="64" height="57" rx="10" transform="rotate(14 578 270)" fill="#ffe6bc"/>
+<g id="person">
+<path d="M469 301L494 313L509 360M503 301L529 312L546 357" stroke="#34465b" stroke-width="21" fill="none" stroke-linecap="round"/>
+<path fill="#cb633b" d="M450 303L455 255Q480 225 507 252L519 306Z"/>
+<circle cx="478" cy="222" r="23" fill="#efb181"/><path fill="#503829" d="M455 237Q431 189 482 194Q504 195 504 217L485 207L465 226L464 240Z"/>
+<path fill="#eee" d="M472 291H523L546 255H492Z"/>
+</g>
+<path stroke="#754934" stroke-width="10" d="M315 362L304 406M461 362L470 406"/>
+<ellipse cx="389" cy="361" rx="112" ry="23" fill="#965832"/>
+<ellipse cx="389" cy="354" rx="112" ry="23" fill="#d29359"/>
+<path stroke="white" stroke-width="5" fill="none" d="M362 337Q385 335 363 351"/><rect x="342" y="328" width="23" height="25" rx="5" fill="white"/>
+<path stroke="#486343" stroke-width="5" fill="none" d="M134 335L110 231M135 332L177 250M134 336L81 277"/>
+<g fill="#53845a"><ellipse cx="101" cy="232" rx="18" ry="38" transform="rotate(-30 101 232)"/><ellipse cx="176" cy="256" rx="20" ry="40" transform="rotate(38 176 256)"/><ellipse cx="85" cy="280" rx="34" ry="16" transform="rotate(31 85 280)"/></g>
+<path fill="#b96943" d="M93 315H174L163 379H105Z"/>
+<path stroke="#584538" stroke-width="6" d="M738 255V362M709 362H768"/>
+<path id="lamp" fill="#fff9cb" d="M702 270L717 222H758L774 270Z"/>
+</g>
+<rect id="dark" width="800" height="440" fill="#12203b" opacity="0"/>
+</svg>
+<button id="ac" class="pin"></button><button id="windowBtn" class="pin"></button>
+</div>
+<div class="actions"><button id="glass"></button><button id="blackout"></button><button id="away"></button></div>
+<p id="note" role="status"></p>
+</section>
+<section class="remote">
+<div class="read"><div>室温<b id="temp"></b></div><div>空調出力<b id="power"></b></div></div>
+<div id="sensorRead"></div><div id="comfort"></div>
+<div class="target"><button id="minus" aria-label="設定温度を下げる">−</button><div>設定温度<strong id="set"></strong></div><button id="plus" aria-label="設定温度を上げる">＋</button></div>
+<div class="actions"><button id="heat">暖房</button><button id="cool">冷房</button><button id="off">停止</button></div>
+<label><span>外気温</span><input type="range" min="-5" max="40" value="15" step="any" id="outside"><output id="out"></output></label>
+<label>制御方式<select id="mode"><option>手動</option><option>ON/OFF</option><option>ヒステリシス</option><option>P</option><option>PI</option><option>PID</option><option selected>デモ</option></select></label>
+<details open><summary>制御パラメータ</summary><div id="params"></div></details>
+</section>
+<section class="graph">
+<strong id="graphTitle">温度と電気代の推移</strong>
+<div class="legend"><span>━ 室温（左軸）</span><em>┄ 設定温度</em><span class="money">━ 累計電気代（右軸）</span><span class="command">━ 空調出力</span><span class="thermal">━ 冷暖房効果（余熱含む）</span>経過時間（分）・直近120分</div>
+<div id="plots"></div>
+<div class="hint">下段は出力と冷暖房効果の大きさです。出力が0%になった後も効果が残る様子を比べてください。自動制御は室温に最大±0.15℃の誤差を加えたセンサー値を使います。</div>
+</section>
+<section class="billing">
+<div class="liveMeter">
+<div><span id="meterState"></span><strong id="bill"></strong></div>
+<div>消費電力<strong id="watts"></strong></div>
+<div>現在の出力での運転料金<strong id="rate"></strong></div>
+</div>
+<div class="loadTrack"><div id="loadBar"></div></div>
+<label class="efficiency"><input type="checkbox" id="inverter" checked> インバーターの部分負荷効率を反映する</label>
+<div class="breakdown">出力50%なら600 Wから480 Wに低減する教材用モデルです。切り替えは次の1分から全方式に反映されます。</div>
+<div class="meter">
+<div>起動分の累計<strong id="startBill"></strong></div>
+<div>消費電力量<strong id="energy"></strong></div>
+<div>起動回数<strong id="starts"></strong></div>
+</div>
+<div class="breakdown" id="breakdown"></div>
+<div class="breakdown">自動運転中は実時間の0.5秒で仮想の1分が進みます。時間単価に起動分は含みません。</div>
+</section>
+<section class="compare">
+<strong>制御方式ごとの快適性と電気代</strong>
+<p><span id="compareTime"></span>　同じ設定温度・外気温・外乱で、6方式を同時に運転しています。</p>
+<label><input type="checkbox" id="loss" checked> 比較に起動時の追加消費を含める</label>
+<div class="tableScroll"><table><thead><tr><th>制御方式</th><th>起動</th><th>平均温度差※</th><th>快適率</th><th>うち起動分</th><th>累計料金</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="difference"></p>
+<small>※ 設定温度とのずれの絶対値を開始から現在まで平均。快適率は、開始からの全時間のうち室温が設定温度±0.5℃に収まった割合です。起動後3分間の追加消費は教材用の仮定です。実機の電気代とは異なります。</small>
+</section>
+</main><script src="engine.js"></script><script src="stepper.js"></script><script src="room.js"></script><script>if(location.port==="8765")document.getElementById("webNote").hidden=true</script></html>

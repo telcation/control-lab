@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>授業ガイド｜制御体験ラボ</title><link rel="icon" href="class_logo.png"><link rel="stylesheet" href="lab.css">
+<body class="guide">
+<img class="logo" src="class_logo.png" alt="クラスロゴ" width="120">
+<p><a href="index.html">← 一覧</a></p>
+<h1>授業ガイド</h1>
+<p>部屋の温度、アームの位置、円盤の搬送を題材に、制御方式とアルゴリズムを比較します。「どの方式が一番か」を決める前に、何を評価したいか考えてください。</p>
+<section><h2>はじめに</h2>
+<ul>
+<li>1回50分です。目安は予想5分、実験30分、記録と考察15分です。</li>
+<li>空調とアームは一時停止した状態で始まります。「再開」で動かします。</li>
+<li>「初期化」は、制御方式を保ったまま条件と履歴を最初に戻します。KpやKiなどの値は<strong>初期化の後に</strong>設定します。</li>
+<li>ページの再読み込みや移動をすると実験は最初に戻ります。記録はノートなどに残してください。</li>
+<li>スマートフォンでも体験できます。グラフを見比べる第2〜5回は、PCかタブレットが見やすくなります。</li>
+</ul></section>
+<section class="toc"><h2>目次</h2>
+<a href="#l1">第1回　一定出力で目標温度を保てるか</a>
+<a href="#l2">第2回　快適性と電気代を比べる</a>
+<a href="#l3">第3回　Kiを小さくするとどうなるか</a>
+<a href="#l4">第4回　空調にD項は必要か</a>
+<a href="#l5">第5回　アームでD項の効果を確かめる</a>
+<a href="#l6">第6回　ハノイの塔を解く</a></section>
+
+<section id="l1"><h2>第1回　一定出力で目標温度を保てるか</h2>
+<a class="open" href="living.html" target="_blank" rel="noopener">空調実験室を開く</a>
+<ol>
+<li>制御方式が「デモ」であることを確認し、「初期化」を押します。</li>
+<li>手動出力を40%に設定します。目標は24℃、外気温は15℃のままです。</li>
+<li>「再開」を押して120分動かし、手動とON/OFFを比較します。</li>
+<li>窓を開けてから閉じます。</li>
+</ol>
+<p class="think">空調出力と冷暖房効果は、同時に変わるでしょうか。</p></section>
+
+<section id="l2"><h2>第2回　快適性と電気代を比べる</h2>
+<a class="open" href="living.html" target="_blank" rel="noopener">空調実験室を開く</a>
+<ol>
+<li>「デモ」で初期化し、条件を変えずに120分動かします。</li>
+<li>ON/OFF、ヒステリシス、PIDの快適率、電気代、起動回数を記録します。</li>
+<li>初期化してからヒステリシスの幅を±0.5℃にし、もう一度120分動かします。</li>
+</ol>
+<p>快適率は、立ち上がりも含めて設定温度±0.5℃に入った時間の割合です。ヒステリシスの切り替え幅の初期値は±1℃です。</p>
+<p class="think">快適率、電気代、起動回数のそれぞれを優先すると、どの方式を選びますか。選んだ理由も説明してください。</p></section>
+
+<section id="l3"><h2>第3回　Kiを小さくするとどうなるか</h2>
+<a class="open" href="living.html" target="_blank" rel="noopener">空調実験室を開く</a>
+<p>Kiを<strong>0.4（初期値）、0.2、0.1、0.05</strong>の順で試します。まず、どの値で最高室温が最も高くなるか、どの値で最も早く目標に届くかを予想してください。</p>
+<ol>
+<li>制御方式で「PID」を選びます。毎回「初期化」を押してから、スライダー両側の「−」「＋」でKiを設定します。ほかの設定は初期値のままにします。</li>
+<li>窓を開けて「再開」を押し、120分で一時停止します。室温、空調出力、グラフ見出しのI項を記録します。</li>
+<li>窓を閉めて再開し、240分まで観察します。閉めた後の最高室温と、初めて24℃以上になるまでの時間を記録します。</li>
+</ol>
+<p>到達までの分数は、画面の経過分から120を引きます。届かなければ「未到達」と記入します。時間を合わせるには少し手前で一時停止し、「1ステップ」で進めます。</p>
+<div class="scroll"><table><thead><tr><th>Ki</th><th>閉める直前の室温</th><th>空調出力</th><th>I項</th><th>閉めた後の最高室温</th><th>到達までの分数</th></tr></thead>
+<tbody><tr><td>0.4</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0.2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0.1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0.05</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p class="think">Kiを小さくすれば必ず良くなるでしょうか。目標を超えた量と到達までの時間を分けて考え、I項の変化を手がかりに説明しましょう。</p></section>
+
+<section id="l4"><h2>第4回　空調にD項は必要か</h2>
+<a class="open" href="living.html" target="_blank" rel="noopener">空調実験室を開く</a>
+<ol>
+<li>「デモ」で初期化し、Kdを0にして120分動かします。</li>
+<li>もう一度初期化し、Kdを20にして120分動かします。</li>
+<li>PIDの平均温度差と、グラフ下段の出力の揺れを比較します。</li>
+</ol>
+<p class="think">D項を加えると、室温と出力のどちらにどんな変化が見られますか。今回の条件でPIとPIDのどちらを選ぶか、観察した結果をもとに説明してください。</p></section>
+
+<section id="l5"><h2>第5回　アームでD項の効果を確かめる</h2>
+<a class="open" href="robot.html" target="_blank" rel="noopener">ロボットアーム実験室を開く</a>
+<ol>
+<li>「デモ」で10秒運転し、PとPD、PIとPIDで振動の収まり方を比較します。</li>
+<li>「押す」で全方式に同じ外力を与えます。</li>
+<li>復帰の速さ、残った角度差、±2°滞在率を記録します。</li>
+</ol>
+<p class="think">D項の効果は、空調のときとどう違いますか。</p></section>
+
+<section id="l6"><h2>第6回　ハノイの塔を解く</h2>
+<a class="open" href="hanoi.html" target="_blank" rel="noopener">ハノイの塔を開く</a>
+<ol>
+<li>円盤3枚を手動でCへ運び、手数を記録します。</li>
+<li>初期化して「自動解答」と比較します。</li>
+<li>最大の円盤を動かす前と後に、どんな操作が必要かを分けて考えます。</li>
+<li>4枚の最少手数を予想し、検証します。</li>
+</ol>
+<p class="think">Python演習版を使う場合は、hanoi.py の再帰呼び出しを追ってみましょう。</p></section>
+
+<section><h2>提出例</h2><p>各実験の設定、予想、数値またはグラフ、予想と違った理由を1つずつまとめます。電気代や機械の特性は演習用の仮定です。</p></section>
+</body></html>

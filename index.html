@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>制御体験ラボ</title><link rel="icon" href="class_logo.png"><link rel="stylesheet" href="lab.css">
+<body class="home"><img class="logo" src="class_logo.png" alt="クラスロゴ" width="120"><small>CONTROL LAB　 /　 体験シリーズ</small>
+<h1>制御体験ラボ</h1><p>空調、ロボット、円盤の搬送をブラウザで体験できます。インストールは不要です。</p>
+<div class="choices">
+<a href="living.html"><svg viewBox="0 0 440 210" aria-hidden="true">
+<path fill="#fae9cd" d="M0 0H440V210H0Z"/><path fill="#d29963" d="M0 178H440V210H0Z"/>
+<rect x="40" y="28" width="120" height="112" fill="#9dd8e8" stroke="white" stroke-width="8"/>
+<circle cx="75" cy="60" r="19" fill="#ffe49b"/><path fill="#6fa48f" d="M44 136V88L111 116L156 75V136"/>
+<path stroke="white" stroke-width="6" d="M100 30V140M40 84H160"/>
+<rect x="224" y="24" width="144" height="44" rx="9" fill="white"/><path stroke="#335050" stroke-width="6" d="M235 58H357"/>
+<path stroke="#ec914c" stroke-width="4" stroke-dasharray="6 5" d="M259 76L245 106M295 76V106M331 76L345 106"/>
+<rect x="126" y="113" width="227" height="73" rx="19" fill="#44817c"/><rect x="113" y="148" width="254" height="30" rx="12" fill="#73b2a8"/>
+<rect x="162" y="123" width="40" height="30" rx="6" fill="#f7b754"/></svg>
+<article><small>01　/　温度制御</small><h2>空調実験室　→</h2>窓を開けて、室温と電気代の変化を観察する。</article></a>
+<a href="robot.html"><svg viewBox="0 0 440 210" aria-hidden="true">
+<path fill="#193949" d="M0 0H440V210H0Z"/><path d="M60 176H380M128 176V42M128 42Q273 42 273 176" stroke="#6d9fa7" stroke-dasharray="5 5" fill="none"/>
+<path d="M128 151L286 58" stroke="#ffb349" stroke-width="28" stroke-linecap="round"/>
+<circle cx="128" cy="151" r="34" fill="#b0c9ce"/><circle cx="128" cy="151" r="17" fill="#345564"/>
+<path d="M286 58V106" stroke="white" stroke-width="5"/><rect x="259" y="99" width="54" height="44" rx="6" fill="#53d3bf"/></svg>
+<article><small>02　/　位置制御</small><h2>ロボットアーム実験室　→</h2>荷重を変えて、角度のずれと振動を比べる。</article></a>
+<a href="hanoi.html"><svg viewBox="0 0 440 210" aria-hidden="true">
+<rect width="440" height="210" fill="#243951"/>
+<path d="M32 180H408M86 180V88M220 180V88M354 180V88" fill="none" stroke="#91afbf" stroke-width="7"/>
+<path d="M180 0L280 34L220 75" fill="none" stroke="#ffbd62" stroke-linejoin="round" stroke-width="20"/>
+<rect x="25" y="155" width="122" height="21" rx="6" fill="#89b9ff"/>
+<rect x="40" y="132" width="92" height="21" rx="6" fill="#5fdbc1"/>
+<rect x="189" y="78" width="62" height="21" rx="6" fill="#f8ca61"/></svg>
+<article><small>03　/　再帰と搬送</small><h2>ハノイの塔　→</h2>2関節アームで円盤を最少手数で運ぶ。</article></a></div>
+<div class="links">
+<section><small>GUIDE</small><h2>授業ガイド（第1〜6回）</h2><p>各回の手順と、記録・考察する内容をまとめています。</p><a class="open" href="guide.html">授業ガイドを開く</a></section>
+<section><small>PYTHON</small><h2>Python演習版</h2>
+<div id="web"><p>自分で書いたPythonから実験室を動かせます。PCにPython 3.10以上とNode.js 22以上が必要です。ZIPをすべて展開し、README.md の手順で始めます。</p><a class="open" href="https://github.com/telcation/control-lab/archive/refs/heads/main.zip">ZIPをダウンロード</a></div>
+<div id="local" hidden><p>展開したフォルダで node server.js を実行し、http://127.0.0.1:8765/ を開いてください。詳しい手順は README.md にあります。</p></div></section>
+</div>
+<script>
+// ダウンロードした版では、ZIPの案内の代わりに起動方法を表示する。
+if(location.protocol==="file:"||location.port==="8765"){
+  document.getElementById("web").hidden=true;
+  document.getElementById("local").hidden=false;
+}
+</script></body></html>
