@@ -21,12 +21,12 @@ def request_lab(base, action, values):
         try:
             message = json.load(exc)["error"]
         except (ValueError, TypeError, KeyError):
-            message = "ポート8765で制御体験ラボが起動しているか確認してください。"
+            message = "ポート8765でサーバーが起動しているか確認してください。"
         raise LabError(f"{message}（HTTP {exc.code}）") from None
     except (URLError, OSError):
         raise LabError("サーバーに接続できません。先に server.py を実行し、動かしたままでもう一度実行してください。") from None
     except ValueError:
-        raise LabError("制御体験ラボの応答を読み取れません。サーバーの起動先を確認してください。") from None
+        raise LabError("サーバーの応答を読み取れません。起動先を確認してください。") from None
 
 
 def run_lesson(main):

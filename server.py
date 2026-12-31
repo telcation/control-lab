@@ -1,4 +1,4 @@
-"""制御体験ラボのサーバー。PyCharmでこのファイルを右クリックして「実行」します。
+"""機械を動かして学ぶ制御とアルゴリズムのサーバー。PyCharmでこのファイルを右クリックして「実行」します。
 
 Pythonの標準ライブラリだけで動きます。演習で書き換える必要はありません。
 """
@@ -215,7 +215,7 @@ def main():
                              "起動し直す場合は、先に動いているサーバーを停止してください。") from None
         raise SystemExit(f"サーバーを起動できませんでした。{exc}") from None
     threading.Thread(target=run_clock, daemon=True).start()
-    print(f"制御体験ラボを起動しました。ブラウザで {BASE}/ を開いてください。")
+    print(f"サーバーを起動しました。ブラウザで {BASE}/ を開いてください。")
     print("終了するときは、PyCharmの停止ボタン（赤い四角）を押します。")
     with server:
         try:
